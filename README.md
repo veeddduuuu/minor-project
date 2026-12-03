@@ -50,3 +50,19 @@ Open the local URL printed by Streamlit. Before training, the app supports uploa
 The integration tests use isolated synthetic images. Actual model quality comes from the geographic evaluation on the downloaded release.
 
 Dataset and labels by Planet. The curated [Planet agroforestry release](https://source.coop/planet/agroforestry-tree-species-identification-india) is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
+
+## Deploy the dashboard
+
+Use Python 3.14 (tested with 3.14.4) and select `app.py` as the Streamlit entry point.
+Install with `python -m pip install -r requirements.txt`. This uses the pinned
+runtime versions checked by the bundled model. On a host that supplies a port,
+start the app with:
+
+```bash
+python -m streamlit run app.py --server.address 0.0.0.0 --server.port "${PORT:-8501}"
+```
+
+The repository includes the trained five-species predictor, its geographic evaluation,
+and five sample uploads in `dashboard_test_images/`. Prediction works without
+downloading the training dataset. See the [model card](results/77fe202ea07f/model_card.md)
+for measured performance and limitations.

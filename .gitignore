@@ -3,6 +3,12 @@ __pycache__/
 .ipynb_checkpoints/
 data/
 features/
-models/
-results/
+models/*
+!models/predictor_164.joblib
+results/*
+!results/77fe202ea07f/
+results/77fe202ea07f/*
+!results/77fe202ea07f/evaluation.json
+!results/77fe202ea07f/splits.json
+!results/77fe202ea07f/model_card.md
 *.pyc

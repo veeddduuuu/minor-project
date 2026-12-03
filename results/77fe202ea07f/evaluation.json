@@ -1,0 +1,974 @@
+{
+  "model_version": "77fe202ea07f",
+  "recipe": "full",
+  "validated": false,
+  "feature_count": 164,
+  "estimator": "ExtraTreesClassifier",
+  "accuracy_target": 0.85,
+  "inventory": {
+    "publication_images": 23156,
+    "audited_images": 23156,
+    "audit_exclusions": {
+      "legacy_label_requires_review": 1953,
+      "duplicate_image_conflicting_labels": 2985,
+      "legacy_status_requires_review": 70,
+      "missing_metadata": 4028,
+      "too_small": 12
+    },
+    "duplicates_removed_after_audit": 891,
+    "unique_images_with_other_labels": 4140,
+    "known_species_images": 9077
+  },
+  "selected_development": {
+    "recipe": "full",
+    "estimator": "ExtraTreesClassifier",
+    "macro_f1": 0.2516090040692702,
+    "balanced_accuracy": 0.29405320656842043,
+    "accuracy": 0.4104180553636862,
+    "fold_macro_f1": [
+      0.20222419424709842,
+      0.23423020019162671,
+      0.3183726177690856
+    ],
+    "elapsed_seconds": 5.654483942000297,
+    "params": {
+      "bootstrap": false,
+      "ccp_alpha": 0.0,
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "max_features": 0.5,
+      "max_leaf_nodes": null,
+      "max_samples": null,
+      "min_impurity_decrease": 0.0,
+      "min_samples_leaf": 4,
+      "min_samples_split": 2,
+      "min_weight_fraction_leaf": 0.0,
+      "monotonic_cst": null,
+      "n_estimators": 300,
+      "n_jobs": 4,
+      "oob_score": false,
+      "random_state": 42,
+      "verbose": 0,
+      "warm_start": false
+    }
+  },
+  "threshold": 1.01,
+  "packages": {
+    "scikit-learn": "1.9.1",
+    "scikit-image": "0.26.0",
+    "numpy": "2.5.5",
+    "joblib": "1.6.0",
+    "Pillow": "12.3.0"
+  },
+  "split_sha256": "6efd4a900357b28eac66dd797cf87dc5a42fd67b4c5b7402ade0ad6edf1ca484",
+  "audit_sha256": "e4315cbf1cf05b60d948bfb2d4fde9f8c85474b132865eee0d81ff6a417cbe72",
+  "buffer_meters": 50,
+  "class_counts": {
+    "train": {
+      "prosopis cineraria": 857,
+      "vachellia nilotica": 1892,
+      "azadirachta indica": 2300,
+      "pongamia pinnata": 241,
+      "cocos nucifera": 538
+    },
+    "validation": {
+      "azadirachta indica": 453,
+      "prosopis cineraria": 76,
+      "pongamia pinnata": 303,
+      "vachellia nilotica": 419,
+      "cocos nucifera": 191
+    },
+    "test": {
+      "vachellia nilotica": 557,
+      "azadirachta indica": 985,
+      "pongamia pinnata": 38,
+      "cocos nucifera": 167,
+      "prosopis cineraria": 60
+    }
+  },
+  "coverage_by_class": {
+    "azadirachta indica": 3738,
+    "vachellia nilotica": 2868,
+    "cocos nucifera": 896,
+    "prosopis cineraria": 993,
+    "pongamia pinnata": 582
+  },
+  "baseline_development": {
+    "recipe": "rgb",
+    "estimator": "DummyClassifier",
+    "macro_f1": 0.09704096166006447,
+    "balanced_accuracy": 0.20000000000000004,
+    "accuracy": 0.3233594323552837,
+    "fold_macro_f1": [
+      0.09069177834118072,
+      0.11689426453374951,
+      0.08353684210526316
+    ],
+    "elapsed_seconds": 0.04822517499997048
+  },
+  "ablations": [
+    {
+      "recipe": "rgb",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.2823137352260215,
+      "balanced_accuracy": 0.3206895555322996,
+      "accuracy": 0.36103338799013845,
+      "fold_macro_f1": [
+        0.22567396168196904,
+        0.2814394307955942,
+        0.33982781320050126
+      ],
+      "elapsed_seconds": 2.2683921469997586
+    },
+    {
+      "recipe": "color",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.27874504986402643,
+      "balanced_accuracy": 0.31965680363328075,
+      "accuracy": 0.3675826257838753,
+      "fold_macro_f1": [
+        0.22533011894932825,
+        0.2791737277682039,
+        0.33173130287454705
+      ],
+      "elapsed_seconds": 2.8587251779990765
+    },
+    {
+      "recipe": "color_glcm",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.2813046365063107,
+      "balanced_accuracy": 0.32484891785447,
+      "accuracy": 0.38299190800703964,
+      "fold_macro_f1": [
+        0.20796787822785343,
+        0.2954082441292075,
+        0.34053778716187105
+      ],
+      "elapsed_seconds": 3.8845879349992174
+    },
+    {
+      "recipe": "color_lbp",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.2774123859300522,
+      "balanced_accuracy": 0.319288599770391,
+      "accuracy": 0.3702861202096197,
+      "fold_macro_f1": [
+        0.21629446842255282,
+        0.2848652528318287,
+        0.3310774365357752
+      ],
+      "elapsed_seconds": 3.3540713359998335
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.27928235166821014,
+      "balanced_accuracy": 0.3250722860308931,
+      "accuracy": 0.37945492830110084,
+      "fold_macro_f1": [
+        0.20318207587135656,
+        0.2927573324416303,
+        0.3419076466916435
+      ],
+      "elapsed_seconds": 4.151012004998847
+    }
+  ],
+  "tuning": [
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.27140181672005004,
+      "balanced_accuracy": 0.31336140647808236,
+      "accuracy": 0.3746380134368649,
+      "fold_macro_f1": [
+        0.19257524135800083,
+        0.28661709491167076,
+        0.3350131138904785
+      ],
+      "elapsed_seconds": 2.8391602459996648,
+      "params": {
+        "min_samples_leaf": 2,
+        "max_features": "log2",
+        "max_depth": 10,
+        "class_weight": "balanced_subsample"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.2487024637313274,
+      "balanced_accuracy": 0.2912698071301076,
+      "accuracy": 0.4055607611956904,
+      "fold_macro_f1": [
+        0.19756275598382708,
+        0.2357769833529096,
+        0.31276765185724553
+      ],
+      "elapsed_seconds": 20.890530827000475,
+      "params": {
+        "min_samples_leaf": 4,
+        "max_features": 0.5,
+        "max_depth": 10,
+        "class_weight": null
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.23119159473036296,
+      "balanced_accuracy": 0.2797333080751542,
+      "accuracy": 0.4057649542604804,
+      "fold_macro_f1": [
+        0.1802070689274066,
+        0.20797546976963596,
+        0.30539224549404637
+      ],
+      "elapsed_seconds": 2.67044777800038,
+      "params": {
+        "min_samples_leaf": 1,
+        "max_features": "log2",
+        "max_depth": 10,
+        "class_weight": null
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.27374527771811646,
+      "balanced_accuracy": 0.32080430875085647,
+      "accuracy": 0.35542134039735984,
+      "fold_macro_f1": [
+        0.18800580273866874,
+        0.2993251481323022,
+        0.33390488228337845
+      ],
+      "elapsed_seconds": 20.276493361001485,
+      "params": {
+        "min_samples_leaf": 8,
+        "max_features": 0.5,
+        "max_depth": 10,
+        "class_weight": "balanced_subsample"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.2739287099355618,
+      "balanced_accuracy": 0.3244701803067474,
+      "accuracy": 0.3617187769038808,
+      "fold_macro_f1": [
+        0.18651475106362286,
+        0.3102059572286351,
+        0.32506542151442736
+      ],
+      "elapsed_seconds": 3.885440756001117,
+      "params": {
+        "min_samples_leaf": 4,
+        "max_features": "sqrt",
+        "max_depth": null,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.27222299522715926,
+      "balanced_accuracy": 0.3280515863905048,
+      "accuracy": 0.35333082161183466,
+      "fold_macro_f1": [
+        0.18013013498280023,
+        0.3178522799689059,
+        0.3186865707297716
+      ],
+      "elapsed_seconds": 2.474750909001159,
+      "params": {
+        "min_samples_leaf": 8,
+        "max_features": "log2",
+        "max_depth": null,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.23512413584419947,
+      "balanced_accuracy": 0.28237880303531093,
+      "accuracy": 0.4063021797944515,
+      "fold_macro_f1": [
+        0.1878376042506355,
+        0.21145333973375124,
+        0.30608146354821164
+      ],
+      "elapsed_seconds": 2.954951218000133,
+      "params": {
+        "min_samples_leaf": 4,
+        "max_features": "log2",
+        "max_depth": null,
+        "class_weight": null
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.2701694768723429,
+      "balanced_accuracy": 0.31652103470913506,
+      "accuracy": 0.3508699456331385,
+      "fold_macro_f1": [
+        0.18454513206044643,
+        0.29612068611310577,
+        0.3298426124434764
+      ],
+      "elapsed_seconds": 17.663767754998844,
+      "params": {
+        "min_samples_leaf": 2,
+        "max_features": 0.5,
+        "max_depth": 10,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.2782404364508515,
+      "balanced_accuracy": 0.3287674915680246,
+      "accuracy": 0.3786141760379423,
+      "fold_macro_f1": [
+        0.19072384568377754,
+        0.30422409069990486,
+        0.33977337296887217
+      ],
+      "elapsed_seconds": 25.36240247800015,
+      "params": {
+        "min_samples_leaf": 8,
+        "max_features": 0.5,
+        "max_depth": 20,
+        "class_weight": "balanced_subsample"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.24623483583589148,
+      "balanced_accuracy": 0.29079197466754936,
+      "accuracy": 0.4083934185952634,
+      "fold_macro_f1": [
+        0.19593543817274472,
+        0.22772191737761438,
+        0.31504715195731536
+      ],
+      "elapsed_seconds": 19.51358923099906,
+      "params": {
+        "min_samples_leaf": 8,
+        "max_features": 0.5,
+        "max_depth": 10,
+        "class_weight": null
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.27146130466916435,
+      "balanced_accuracy": 0.3102672344621631,
+      "accuracy": 0.370808967332845,
+      "fold_macro_f1": [
+        0.19404618737981766,
+        0.2795569238202945,
+        0.3407808028073809
+      ],
+      "elapsed_seconds": 22.39851810000073,
+      "params": {
+        "min_samples_leaf": 2,
+        "max_features": 0.5,
+        "max_depth": 10,
+        "class_weight": "balanced_subsample"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.26620065023028033,
+      "balanced_accuracy": 0.3196574193430029,
+      "accuracy": 0.3515306056243799,
+      "fold_macro_f1": [
+        0.1792934384802576,
+        0.29328389306470093,
+        0.32602461914588254
+      ],
+      "elapsed_seconds": 3.2510039850003523,
+      "params": {
+        "min_samples_leaf": 8,
+        "max_features": "log2",
+        "max_depth": 10,
+        "class_weight": "balanced_subsample"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.23646264372350986,
+      "balanced_accuracy": 0.2832058545928628,
+      "accuracy": 0.41025997341720416,
+      "fold_macro_f1": [
+        0.19108892887297463,
+        0.22091478973017953,
+        0.29738421256737535
+      ],
+      "elapsed_seconds": 4.099807621001673,
+      "params": {
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "max_depth": 10,
+        "class_weight": null
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.2692818250439651,
+      "balanced_accuracy": 0.30444913760512243,
+      "accuracy": 0.37421441139036826,
+      "fold_macro_f1": [
+        0.1941921520609759,
+        0.27085858152907405,
+        0.3427947415418454
+      ],
+      "elapsed_seconds": 21.960377671999595,
+      "params": {
+        "min_samples_leaf": 1,
+        "max_features": 0.5,
+        "max_depth": 10,
+        "class_weight": "balanced_subsample"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.23886308150503063,
+      "balanced_accuracy": 0.28629157927346544,
+      "accuracy": 0.408367157802336,
+      "fold_macro_f1": [
+        0.18894762444609253,
+        0.21310907807913063,
+        0.31453254198986874
+      ],
+      "elapsed_seconds": 2.983702825000364,
+      "params": {
+        "min_samples_leaf": 4,
+        "max_features": "log2",
+        "max_depth": 20,
+        "class_weight": null
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.27814021175190623,
+      "balanced_accuracy": 0.3227378695255546,
+      "accuracy": 0.3773147141237019,
+      "fold_macro_f1": [
+        0.20296890279590435,
+        0.30246312288433064,
+        0.3289886095754838
+      ],
+      "elapsed_seconds": 23.325088423000125,
+      "params": {
+        "min_samples_leaf": 2,
+        "max_features": 0.5,
+        "max_depth": null,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.2819814202362213,
+      "balanced_accuracy": 0.32033678111416314,
+      "accuracy": 0.37939240542395947,
+      "fold_macro_f1": [
+        0.1981023386265097,
+        0.3051310562030505,
+        0.3427108658791037
+      ],
+      "elapsed_seconds": 24.146235337999315,
+      "params": {
+        "min_samples_leaf": 1,
+        "max_features": 0.5,
+        "max_depth": 20,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.27443033308555914,
+      "balanced_accuracy": 0.3122031122545243,
+      "accuracy": 0.3816412535968077,
+      "fold_macro_f1": [
+        0.2032278754776545,
+        0.27056498396311235,
+        0.34949813981591066
+      ],
+      "elapsed_seconds": 2.9109885710004164,
+      "params": {
+        "min_samples_leaf": 1,
+        "max_features": "log2",
+        "max_depth": 10,
+        "class_weight": "balanced_subsample"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.2738260775280781,
+      "balanced_accuracy": 0.319986337227815,
+      "accuracy": 0.39479711031220455,
+      "fold_macro_f1": [
+        0.19878457423422913,
+        0.2845572161368537,
+        0.3381364422131515
+      ],
+      "elapsed_seconds": 28.45861128099932,
+      "params": {
+        "min_samples_leaf": 4,
+        "max_features": 0.5,
+        "max_depth": null,
+        "class_weight": "balanced_subsample"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "RandomForestClassifier",
+      "macro_f1": 0.26567222634459103,
+      "balanced_accuracy": 0.3189941671257572,
+      "accuracy": 0.3470408234005222,
+      "fold_macro_f1": [
+        0.17549231142875088,
+        0.30147187228516065,
+        0.3200524953198615
+      ],
+      "elapsed_seconds": 2.2480404509988148,
+      "params": {
+        "min_samples_leaf": 4,
+        "max_features": "log2",
+        "max_depth": 10,
+        "class_weight": "balanced"
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "ExtraTreesClassifier",
+      "macro_f1": 0.2524277066308123,
+      "balanced_accuracy": 0.2919714234519167,
+      "accuracy": 0.4048509545156174,
+      "fold_macro_f1": [
+        0.21178133459481113,
+        0.22961964636521998,
+        0.31588213893240585
+      ],
+      "elapsed_seconds": 2.355203047000032,
+      "params": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 4,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "ExtraTreesClassifier",
+      "macro_f1": 0.2662427954930872,
+      "balanced_accuracy": 0.30003662192536545,
+      "accuracy": 0.4099419855526951,
+      "fold_macro_f1": [
+        0.22540342826313067,
+        0.2516253792584601,
+        0.3216995789576709
+      ],
+      "elapsed_seconds": 7.61161293800069,
+      "params": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": 0.5,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 4,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "ExtraTreesClassifier",
+      "macro_f1": 0.24144409244183365,
+      "balanced_accuracy": 0.28724608158939274,
+      "accuracy": 0.4076138981836814,
+      "fold_macro_f1": [
+        0.19093548450267578,
+        0.22085668483125281,
+        0.31254010799157245
+      ],
+      "elapsed_seconds": 1.6808668230005424,
+      "params": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 4,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 4,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "ExtraTreesClassifier",
+      "macro_f1": 0.2516090040692702,
+      "balanced_accuracy": 0.29405320656842043,
+      "accuracy": 0.4104180553636862,
+      "fold_macro_f1": [
+        0.20222419424709842,
+        0.23423020019162671,
+        0.3183726177690856
+      ],
+      "elapsed_seconds": 5.654483942000297,
+      "params": {
+        "bootstrap": false,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": 0.5,
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 4,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 300,
+        "n_jobs": 4,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "HistGradientBoostingClassifier",
+      "macro_f1": 0.27606239658633364,
+      "balanced_accuracy": 0.3029440233078758,
+      "accuracy": 0.4061142304742402,
+      "fold_macro_f1": [
+        0.21497382857076217,
+        0.27273150015338854,
+        0.3404818610348503
+      ],
+      "elapsed_seconds": 3.689998177000234,
+      "params": {
+        "categorical_features": "from_dtype",
+        "class_weight": null,
+        "early_stopping": "auto",
+        "interaction_cst": null,
+        "l2_regularization": 0.0,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 100,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "random_state": 42,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "HistGradientBoostingClassifier",
+      "macro_f1": 0.260605645497862,
+      "balanced_accuracy": 0.28631691785911473,
+      "accuracy": 0.40400733469619005,
+      "fold_macro_f1": [
+        0.20552696992454997,
+        0.2634933042933867,
+        0.31279666227564945
+      ],
+      "elapsed_seconds": 10.561546963999717,
+      "params": {
+        "categorical_features": "from_dtype",
+        "class_weight": null,
+        "early_stopping": "auto",
+        "interaction_cst": null,
+        "l2_regularization": 0.0,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 150,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "random_state": 42,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    },
+    {
+      "recipe": "full",
+      "estimator": "HistGradientBoostingClassifier",
+      "macro_f1": 0.256890946893333,
+      "balanced_accuracy": 0.2833052456450303,
+      "accuracy": 0.4033004336366841,
+      "fold_macro_f1": [
+        0.2161023241981944,
+        0.24174664734067303,
+        0.3128238691411317
+      ],
+      "elapsed_seconds": 22.516002447000574,
+      "params": {
+        "categorical_features": "from_dtype",
+        "class_weight": null,
+        "early_stopping": "auto",
+        "interaction_cst": null,
+        "l2_regularization": 0.0,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_bins": 255,
+        "max_depth": null,
+        "max_features": 1.0,
+        "max_iter": 200,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 20,
+        "monotonic_cst": null,
+        "n_iter_no_change": 10,
+        "random_state": 42,
+        "scoring": "loss",
+        "tol": 1e-07,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      }
+    }
+  ],
+  "test": {
+    "accuracy": 0.5766463752075263,
+    "balanced_accuracy": 0.308252363254943,
+    "macro_f1": 0.31762090967342826,
+    "weighted_f1": 0.5463869617414525,
+    "top_3_accuracy": 0.9463198671831765
+  },
+  "baseline_test": {
+    "accuracy": 0.5451023796347537,
+    "balanced_accuracy": 0.2,
+    "macro_f1": 0.14111747851002865,
+    "weighted_f1": 0.3846173667193642
+  },
+  "per_species": {
+    "azadirachta indica": {
+      "precision": 0.6367313915857605,
+      "recall": 0.798984771573604,
+      "f1-score": 0.7086897793786583,
+      "support": 985.0
+    },
+    "cocos nucifera": {
+      "precision": 0.5585585585585585,
+      "recall": 0.3712574850299401,
+      "f1-score": 0.4460431654676259,
+      "support": 167.0
+    },
+    "pongamia pinnata": {
+      "precision": 1.0,
+      "recall": 0.02631578947368421,
+      "f1-score": 0.05128205128205128,
+      "support": 38.0
+    },
+    "prosopis cineraria": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 60.0
+    },
+    "vachellia nilotica": {
+      "precision": 0.42857142857142855,
+      "recall": 0.34470377019748655,
+      "f1-score": 0.382089552238806,
+      "support": 557.0
+    },
+    "accuracy": 0.5766463752075263,
+    "macro avg": {
+      "precision": 0.5247722757431494,
+      "recall": 0.308252363254943,
+      "f1-score": 0.31762090967342826,
+      "support": 1807.0
+    },
+    "weighted avg": {
+      "precision": 0.5518395050943768,
+      "recall": 0.5766463752075263,
+      "f1-score": 0.5463869617414525,
+      "support": 1807.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      787,
+      15,
+      0,
+      9,
+      174
+    ],
+    [
+      43,
+      62,
+      0,
+      0,
+      62
+    ],
+    [
+      12,
+      11,
+      1,
+      1,
+      13
+    ],
+    [
+      53,
+      0,
+      0,
+      0,
+      7
+    ],
+    [
+      341,
+      23,
+      0,
+      1,
+      192
+    ]
+  ],
+  "class_order": [
+    "azadirachta indica",
+    "cocos nucifera",
+    "pongamia pinnata",
+    "prosopis cineraria",
+    "vachellia nilotica"
+  ],
+  "test_size_breakdown": {
+    "short_edge_below_16": {
+      "count": 738,
+      "accuracy": 0.5420054200542005
+    },
+    "short_edge_at_least_16": {
+      "count": 1069,
+      "accuracy": 0.6005612722170253
+    }
+  },
+  "test_region_breakdown": {
+    "Chitradurga": {
+      "count": 129,
+      "accuracy": 0.5426356589147286
+    },
+    "Dakshina Kannada": {
+      "count": 189,
+      "accuracy": 0.36507936507936506
+    },
+    "Dausa": {
+      "count": 194,
+      "accuracy": 0.42783505154639173
+    },
+    "Hanumangarh": {
+      "count": 58,
+      "accuracy": 0.29310344827586204
+    },
+    "Jaisalmer": {
+      "count": 2,
+      "accuracy": 1.0
+    },
+    "Karauli": {
+      "count": 156,
+      "accuracy": 0.48717948717948717
+    },
+    "Kotputli-Behror": {
+      "count": 137,
+      "accuracy": 0.5328467153284672
+    },
+    "Pali": {
+      "count": 762,
+      "accuracy": 0.7414698162729659
+    },
+    "Tonk": {
+      "count": 180,
+      "accuracy": 0.48333333333333334
+    }
+  },
+  "validation_policy": {
+    "accepted": 0,
+    "coverage": 0.0,
+    "accepted_accuracy": null,
+    "unknown_count": 400,
+    "unknown_acceptance": 0.0
+  },
+  "test_policy": {
+    "accepted": 0,
+    "coverage": 0.0,
+    "accepted_accuracy": null,
+    "unknown_count": 400,
+    "unknown_acceptance": 0.0
+  },
+  "warm_inference_ms": {
+    "count": 30,
+    "p50": 34.77602749990183,
+    "p95": 35.74264109884098
+  },
+  "model_bytes": 15143758,
+  "model_sha256": "23556ffe36e448ea58b041ae9927db34b0aaf7cf7c55bd028b13a493bd75c967"
+}
